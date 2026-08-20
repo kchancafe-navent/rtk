@@ -1,7 +1,9 @@
 use anyhow::{Context, Result};
 use clap::Subcommand;
 
+#[allow(dead_code)]
 const TELEMETRY_DISABLED_ENV: &str = "RTK_TELEMETRY_DISABLED";
+#[allow(dead_code)]
 const TELEMETRY_DISABLED_VALUE: &str = "1";
 
 #[derive(Debug, Subcommand)]
@@ -32,6 +34,11 @@ pub fn run(command: &TelemetrySubcommand) -> Result<()> {
 /// (`init::prompt_telemetry_consent`), the status command, and
 /// `telemetry::maybe_ping` never diverge — if the accepted values ever grow
 /// (e.g. `"true"`, `"y"`), they change here once.
+///
+/// Currently unused: this build has no network telemetry to opt out of, but
+/// the check and its regression test (#1307) are kept in case a consent
+/// prompt path is reintroduced.
+#[allow(dead_code)]
 pub fn telemetry_disabled_by_env() -> bool {
     std::env::var(TELEMETRY_DISABLED_ENV).unwrap_or_default() == TELEMETRY_DISABLED_VALUE
 }
